@@ -1,0 +1,277 @@
+@import "tailwindcss";
+@import "@fontsource/playfair-display/latin-600.css";
+@import "@fontsource/playfair-display/latin-700.css";
+@import "@fontsource/playfair-display/latin-600-italic.css";
+@import "@fontsource/alex-brush/latin-400.css";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/cormorant-garamond/latin-700.css";
+@import "@fontsource/cinzel/latin-600.css";
+
+@theme {
+  --font-script: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-cursive: "Alex Brush", cursive;
+  --font-serif: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-cinzel: "Cinzel", serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root,
+[data-theme="emerald-gold"] {
+  --bg-cream: #f9fbf9;
+  --bg-card: #ffffff;
+  --bg-dark: #0d3b2e;
+  --bg-sage: #e9f2ed;
+  --text-main: #132a22;
+  --text-muted: #4a665a;
+  --text-gold: #cfa751;
+  --text-rose: #0d3b2e;
+  --rose-deep: #a12b42;
+  --gold-primary: #d4af37;
+  --gold-soft: #e5c575;
+  --border-gold: rgba(212, 175, 55, 0.4);
+  --shadow-gold: 0 10px 30px -10px rgba(212, 175, 55, 0.3);
+  --gradient-gold: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+  --gradient-card: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(244,248,245,0.98) 100%);
+}
+
+[data-theme="royal-ruby"] {
+  --bg-cream: #fdf6f7;
+  --bg-card: #ffffff;
+  --bg-dark: #4a0d18;
+  --bg-sage: #f8e8eb;
+  --text-main: #36060e;
+  --text-muted: #733c46;
+  --text-gold: #d4af37;
+  --text-rose: #4a0d18;
+  --rose-deep: #b81434;
+  --gold-primary: #d4af37;
+  --gold-soft: #f3d78d;
+  --border-gold: rgba(212, 175, 55, 0.45);
+  --shadow-gold: 0 10px 30px -10px rgba(184, 20, 52, 0.3);
+  --gradient-gold: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #aa771c 100%);
+  --gradient-card: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(253,246,247,0.98) 100%);
+}
+
+[data-theme="rose-sage"] {
+  --bg-cream: #faf5f6;
+  --bg-card: #ffffff;
+  --bg-dark: #26382f;
+  --bg-sage: #e8e3dc;
+  --text-main: #2b2225;
+  --text-muted: #5e5255;
+  --text-gold: #c49666;
+  --text-rose: #a35263;
+  --rose-deep: #b85b6c;
+  --gold-primary: #c49666;
+  --gold-soft: #e5c5a4;
+  --border-gold: rgba(196, 150, 102, 0.4);
+  --shadow-gold: 0 10px 30px -10px rgba(163, 82, 99, 0.25);
+  --gradient-gold: linear-gradient(135deg, #c49666 0%, #f5dbbf 50%, #9e7041 100%);
+  --gradient-card: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(250,245,246,0.98) 100%);
+}
+
+[data-theme="sunset-saffron"] {
+  --bg-cream: #fff8f2;
+  --bg-card: #ffffff;
+  --bg-dark: #121f3d;
+  --bg-sage: #fde8d7;
+  --text-main: #1e1511;
+  --text-muted: #614a3e;
+  --text-gold: #e09f3e;
+  --text-rose: #d95d39;
+  --rose-deep: #d95d39;
+  --gold-primary: #e09f3e;
+  --gold-soft: #f6cd8b;
+  --border-gold: rgba(224, 159, 62, 0.45);
+  --shadow-gold: 0 10px 30px -10px rgba(217, 93, 57, 0.25);
+  --gradient-gold: linear-gradient(135deg, #e09f3e 0%, #ffe3ad 50%, #b87314 100%);
+  --gradient-card: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,248,242,0.98) 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  touch-action: pan-y;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-primary);
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 80;
+  transform: translateY(-200%);
+  border-radius: 999px;
+  background: var(--bg-dark);
+  color: var(--gold-soft);
+  padding: 0.65rem 1rem;
+  min-height: 44px;
+  font-size: 0.875rem;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Custom Typography Helpers */
+.font-script {
+  font-family: var(--font-script);
+  letter-spacing: -0.01em;
+}
+
+.font-cursive {
+  font-family: var(--font-cursive);
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel);
+}
+
+/* Title Case / Capitalize 1st Letter Utility */
+.title-case {
+  text-transform: capitalize;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(212, 175, 55, 0.8);
+  }
+}
+
+.animate-glow {
+  animation: glow 4s infinite;
+}
+
+/* Envelope Open Animation */
+@keyframes envelope-open {
+  0% {
+    transform: perspective(1000px) rotateX(0deg) scale(1);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(-20deg) scale(1.08);
+  }
+  100% {
+    transform: perspective(1000px) rotateX(0deg) scale(1);
+  }
+}
+
+.animate-envelope-open {
+  animation: envelope-open 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Leaf / Petal Falling Effect */
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.petal {
+  position: fixed;
+  top: 0;
+  pointer-events: none;
+  z-index: 40;
+  animation: petal-fall var(--dur, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Glassmorphic card styling */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-gold);
+}
+
+.dark-glass-card {
+  background: rgba(13, 59, 46, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-gold);
+}
+
+/* Metallic Text & Border Utilities */
+.text-gold-gradient {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-gradient {
+  background: var(--gradient-gold);
+}
+
+.border-gold-shiny {
+  border: 1px solid var(--gold-primary);
+  box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.2);
+}
